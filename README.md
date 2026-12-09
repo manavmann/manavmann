@@ -14,7 +14,6 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s02.svg"/><img src="assets/light/s02.svg" alt="02 — Builds" width="900"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/projects.svg"/><img src="assets/light/projects.svg" alt="Calo: calendar synchronization; Quarry: distributed CI/CD execution; Shardwell: replicated object storage; Transit Delay Prediction: machine learning course project." width="900"/></picture>
 
-**Explore the code:** [Calo](https://github.com/manavmann/Calo) · [Quarry](https://github.com/manavmann/Quarry) · [Shardwell](https://github.com/manavmann/Shardwell)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s03.svg"/><img src="assets/light/s03.svg" alt="03 — Experience" width="900"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/experience.svg"/><img src="assets/light/experience.svg" alt="SFU Blueprint — software developer, May 2025 to present. Lunar Client — software engineer intern, May to August 2025." width="900"/></picture>
