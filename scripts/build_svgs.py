@@ -102,9 +102,9 @@ def scan(t, h, dur="13s", begin="2s"):
 
 NAME = "Manav Mann"
 TAGLINES = [
-    "building reliable software for real problems",
-    "exploring distributed systems, one failure at a time",
-    "turning data and ideas into useful products",
+    "building software from the interface to the infrastructure",
+    "interested in systems, intelligence and everything in between",
+    "turning complex problems into practical software",
 ]
 
 
@@ -177,7 +177,7 @@ def header(t):
 # section rules
 # --------------------------------------------------------------------------
 
-SECTIONS = [("01", "WHOAMI"), ("02", "BUILDS"),
+SECTIONS = [("01", "WHOAMI"), ("02", "PROJECTS"),
             ("03", "EXPERIENCE"), ("04", "STACK")]
 
 
@@ -201,8 +201,8 @@ def section(t, num, label):
 
 WHOAMI = [
     "Third-year Computing Science student at SFU, minoring in Statistics.",
-    "I like backend engineering, full-stack products and distributed systems.",
-    "Curious about how software behaves under load, failure and real-world use.",
+    "I build across the stack: web applications, data and distributed systems.",
+    "Drawn to algorithms, reliable infrastructure and applied machine learning.",
 ]
 
 
@@ -288,9 +288,9 @@ PROJECTS = [
     ("Shardwell", "Go / Docker / Distributed systems",
      "Object storage with rendezvous hashing and replicated writes.",
      "Checksums, quorum writes and recovery from node failures."),
-    ("Transit Delay Prediction", "Python / Machine learning / GTFS-RT",
-     "SFU AI course project exploring bus delay prediction in Metro Vancouver.",
-     "Compared simple baselines with a LightGBM prediction model."),
+    ("Delay-Aware Transit Planner", "Python / LightGBM / GTFS-RT",
+     "Predicts Metro Vancouver bus delays using transit and weather data.",
+     "Quantile forecasting, A* routing and Monte Carlo simulation."),
 ]
 
 
@@ -319,9 +319,9 @@ def projects(t):
 
 EXPERIENCE = [
     ("SFU Blueprint", "Software Developer / May 2025–Present",
-     "Full-stack development for Reel Youth using Django and Vue."),
+     "Building web applications, collaborating with teams and improving software quality."),
     ("Lunar Client", "Software Engineer Intern / May–Aug 2025",
-     "Worked with Java, C++ and Qt; focused on profiling and performance."),
+     "Software engineering across application features, tooling and performance."),
 ]
 
 
@@ -354,15 +354,21 @@ def experience(t):
 # --------------------------------------------------------------------------
 
 STACK = [
-    ("Languages", "Python / TypeScript / JavaScript / Go / Java / C / C++ / SQL"),
-    ("Frontend & backend", "Vue / React / Django / Node.js / Hono / Tailwind / REST APIs"),
-    ("Data & infrastructure", "PostgreSQL / SQLite / Docker / Linux / Git / GitHub Actions"),
-    ("Interests & practices", "Distributed systems / Testing / Accessibility / Machine learning"),
+    ("Languages", "Python · Go · Java · C · C++ · TypeScript · JavaScript · SQL · HTML/CSS"),
+    ("Frontend & application development", "React · Vue · Tailwind CSS · Qt · Streamlit"),
+    ("Backend & APIs", "Node.js · Django · Hono · REST · OAuth · Drizzle ORM · HTTP"),
+    ("Databases & data engineering", "PostgreSQL · SQLite · DuckDB · PyArrow · pandas · Protobuf"),
+    ("AI / ML & scientific computing", "NumPy · scikit-learn · LightGBM · Matplotlib · Folium"),
+    ("Infrastructure & developer tools", "Docker · Docker Compose · Linux · Git · GitHub Actions · Prometheus · Bash"),
+    ("Testing & engineering practices", "pytest · Vitest · Go testing · Integration tests · Fault injection · CI/CD"),
+    ("Systems & CS foundations", "Distributed systems · Data structures · Algorithms · Computer systems"),
+    ("Math & AI foundations", "Statistics · Linear algebra · Probability · Graph search · Reinforcement learning"),
 ]
 
 
 def stack(t):
-    h, step = 216, 46
+    step = 46
+    h = 32 + len(STACK) * step
     s = head(h)
     for i, (cat, items) in enumerate(STACK):
         y = 32 + i * step
@@ -406,6 +412,17 @@ def footer(t):
 
 # --------------------------------------------------------------------------
 
+def link_badge(theme, label):
+    dark = theme == "dark"
+    fg, bg = ("#ffffff", "#000000") if dark else ("#171717", "#ffffff")
+    width = 20 + len(label) * 8
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="23" '
+            f'viewBox="0 0 {width} 23" role="img" aria-label="{label}">'
+            f'<rect width="{width}" height="23" fill="{bg}"/>'
+            f'<text x="{width/2}" y="15.5" fill="{fg}" font-family="Arial, sans-serif" '
+            f'font-size="12" text-anchor="middle">{label}</text></svg>')
+
+
 def build():
     written = []
     for theme, t in THEMES.items():
@@ -420,6 +437,8 @@ def build():
             "stack.svg": stack(t),
             "footer.svg": footer(t),
         }
+        for label in ("LINKEDIN", "EMAIL", "GITHUB"):
+            files[f"link-{label.lower()}.svg"] = link_badge(theme, label)
         for num, label in SECTIONS:
             files[f"s{num}.svg"] = section(t, num, label)
         for name, body in files.items():
